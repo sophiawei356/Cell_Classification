@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Model artifacts & plots
+*.pth
+*.pt
+training_curves.png
+
+# OS / IDE
+.DS_Store
