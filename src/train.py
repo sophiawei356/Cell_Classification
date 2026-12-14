@@ -9,10 +9,10 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 
-from cell_classification.config import TrainingConfig
-from cell_classification.data import create_dataloaders, load_and_split_data, resolve_dataset_dir
-from cell_classification.model import VitSwinConcat, get_device
-from cell_classification.visualization import plot_training_history
+from src.config import TrainingConfig
+from src.data import create_dataloaders, load_and_split_data, resolve_dataset_dir
+from src.model import VitSwinConcat, get_device
+from src.visualization import plot_training_history
 
 
 @dataclass

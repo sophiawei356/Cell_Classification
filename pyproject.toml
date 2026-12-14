@@ -21,7 +21,7 @@ dependencies = [
 ]
 
 [project.scripts]
-cell-classify = "cell_classification.cli:main"
+cell-classify = "src.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["src*"]

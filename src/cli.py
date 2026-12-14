@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 from typing import Optional, Sequence
 
-from cell_classification.config import CROP_SIZE, DEFAULT_STRIDE, TrainingConfig
+from src.config import CROP_SIZE, DEFAULT_STRIDE, TrainingConfig
 
 
 def _add_training_arguments(parser: argparse.ArgumentParser) -> None:
@@ -183,13 +183,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "train":
-        from cell_classification.train import run_training
+        from src.train import run_training
 
         run_training(_config_from_args(args))
         return 0
 
     if args.command == "infer":
-        from cell_classification.inference import (
+        from src.inference import (
             inference_sliding_window,
             load_model_from_checkpoint,
         )
@@ -206,8 +206,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
 
     if args.command == "run":
-        from cell_classification.inference import inference_sliding_window
-        from cell_classification.train import run_training
+        from src.inference import inference_sliding_window
+        from src.train import run_training
 
         result = run_training(_config_from_args(args))
         sample_image_path = args.image if args.image is not None else result.image_dir / "5.png"

@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
-from cell_classification.config import CROP_SIZE, DEFAULT_STRIDE
+from src.config import CROP_SIZE, DEFAULT_STRIDE
 
 
 def _window_starts(length: int, window_size: int, stride: int) -> List[int]:
@@ -55,7 +55,7 @@ def load_model_from_checkpoint(
     """
     import torch
 
-    from cell_classification.model import VitSwinConcat, get_device
+    from src.model import VitSwinConcat, get_device
 
     resolved_device = device if device is not None else get_device()
     checkpoint = torch.load(Path(checkpoint_path), map_location=resolved_device)
@@ -96,7 +96,7 @@ def inference_sliding_window(
     from PIL import Image
     import torch
 
-    from cell_classification.data import build_patch_transform
+    from src.data import build_patch_transform
 
     patch_transform = build_patch_transform()
 

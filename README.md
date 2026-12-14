@@ -17,16 +17,15 @@ Cell_Classification/
 ├── requirements.txt
 ├── README.md
 ├── src/
-│   └── cell_classification/
-│       ├── __init__.py
-│       ├── __main__.py
-│       ├── cli.py            # CLI entrypoint (`cell-classify` / `python -m cell_classification`)
-│       ├── config.py         # Constants and TrainingConfig dataclass
-│       ├── data.py           # KaggleHub download, stratified split, transforms, CellDataset, DataLoaders
-│       ├── inference.py      # Sliding-window geometry, checkpoint loading, full-image inference
-│       ├── model.py          # VitSwinConcat and device selection (CUDA / MPS / CPU)
-│       ├── train.py          # Epoch loops, early stopping, best-checkpoint saving & reload
-│       └── visualization.py  # Side-by-side accuracy & loss curve plotting
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── cli.py            # CLI entrypoint (`cell-classify` / `python -m src`)
+│   ├── config.py         # Constants and TrainingConfig dataclass
+│   ├── data.py           # KaggleHub download, stratified split, transforms, CellDataset, DataLoaders
+│   ├── inference.py      # Sliding-window geometry, checkpoint loading, full-image inference
+│   ├── model.py          # VitSwinConcat and device selection (CUDA / MPS / CPU)
+│   ├── train.py          # Epoch loops, early stopping, best-checkpoint saving & reload
+│   └── visualization.py  # Side-by-side accuracy & loss curve plotting
 └── tests/
     └── test_cell_classification.py
 ```
@@ -49,7 +48,7 @@ pip install -r requirements.txt
 
 ## Usage
 
-After installing with `pip install -e .`, use the `cell-classify` command (or `PYTHONPATH=src python3 -m cell_classification`):
+After installing with `pip install -e .`, use the `cell-classify` command (or `python3 -m src` from the project root):
 
 ### 1. Full Pipeline (Train + Plot + Sliding-Window Inference)
 

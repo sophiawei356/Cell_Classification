@@ -11,7 +11,7 @@ import torch
 from torch.utils.data import DataLoader, Dataset
 import torchvision.transforms as T
 
-from cell_classification.config import (
+from src.config import (
     CROP_SIZE,
     DATASET_HANDLE,
     IMAGENET_MEAN,
