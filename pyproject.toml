@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cell-classification"
+version = "0.3.0"
+description = "Biomedical cell classification using a ViT-B/16 + Swin-T ensemble with sliding-window inference."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "kagglehub>=0.2.0",
+    "matplotlib>=3.7.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "Pillow>=10.0.0",
+    "scikit-learn>=1.3.0",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "tqdm>=4.65.0",
+]
+
+[project.scripts]
+cell-classify = "cell_classification.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
